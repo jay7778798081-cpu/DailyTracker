@@ -7,7 +7,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="format-detection" content="telephone=no">
-  <title>🛠 Summer OS · Daily Plan</title>
+  <title>❄️ Winter OS · Daily Plan</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Space+Mono:wght@400;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -391,7 +391,7 @@
   <div class="app">
     <header>
       <div class="title-block">
-        <span class="eyebrow">🛠 Summer 2026 · Maker OS</span>
+        <span class="eyebrow">❄️ Winter 2026–27 · Dec 10 – Jan 20</span>
         <h1>Daily Plan</h1>
         <p>One screen for the whole day — ✅ check off blocks · ⏱ run a timer per block · 🔥 log calories · ⚖️ weigh in · 📓 journal &amp; 🌙 reflect. Pick a day below; <strong>Sunday</strong> loads the week's Maker Day lab automatically.</p>
       </div>
@@ -773,7 +773,12 @@
         "Break":     { c: "rest",   g: "🥤" },
         "Rest":      { c: "rest",   g: "😴" },
         "Admin":     { c: "slate",  g: "📧" },
-        "WindDown":  { c: "calm",   g: "🌙" }
+        "WindDown":  { c: "calm",   g: "🌙" },
+        "Prep":      { c: "volt",   g: "🛠" },
+        "Buffer":    { c: "slate",  g: "🧯" },
+        "Read":      { c: "signal", g: "📖" },
+        "Research":  { c: "signal", g: "🔬" },
+        "Fixed":     { c: "volt",   g: "📌" }
       };
       return M[cat] || { c: "rest", g: "•" };
     }
@@ -1346,8 +1351,493 @@ Tretinoin (pea; avoid eyes, nose creases, lips) → Restore ceramide moisturizer
       return `${String(m).padStart(2, "0")}:${String(sec).padStart(2, "0")}`;
     }
 
-    function scheduleForDay(day) { return day === "Sun" ? sundaySchedule : baseSchedule; }
-    function currentSchedule() { return scheduleForDay(daySelect.value); }
+
+    /* ====================================================================
+       WINTER PLAN  (Dec 10, 2026 – Jan 20, 2027)
+       Source: Google Sheet "Plan" → Fall 2026 Plan tab (winter weekly, Mon–Sun)
+       + Winter Day-by-Day / Future Course Prep Tracker.
+       Dates in this range use winterSchedule(); other dates keep the old plan.
+       ==================================================================== */
+    const WINTER_START = "2026-12-10", WINTER_END = "2027-01-20";
+    function isWinter(date) { return date >= WINTER_START && date <= WINTER_END; }
+    const winterByDate = {
+"2026-12-10": {
+"am": "MIT Comp Arch",
+"mid": "Parallel Computing Stanford",
+"pm": "CoreDumpedBook",
+"night": "Off",
+"units": 0,
+"fixed": "1 PM Sr. Thesis Poster Session; 2 PM Jake Sepan Carlab demo; 8 PM Megan & Hossein",
+"admin": ""
+},
+"2026-12-11": {
+"am": "Intro to Comp Sys",
+"mid": "Intro to ML",
+"pm": "Future Course Prep overflow (slipped unit)",
+"night": "ECE 302 Notes Ch1",
+"units": 1,
+"fixed": "9 AM UG Committee (J401); 11:15 Emese; 1:30 UG Admin (B327); 2:30 ECE 115 OH; 3:30–6:30 ECE Holiday Party",
+"admin": "⚠ RESCHEDULE SLEEP STUDY (currently Dec 22 9 AM) – call/email in 12:30 email block"
+},
+"2026-12-12": {
+"am": "MIT Comp Arch",
+"mid": "Parallel Computing Stanford",
+"pm": "YouTube list (Sat)",
+"night": "ECE 302 Notes Ch2",
+"units": 1,
+"fixed": "8–9 AM Coaching call",
+"admin": ""
+},
+"2026-12-13": {
+"am": "AI Search",
+"mid": "Future Course Prep: ECE 302 Notes Ch3",
+"pm": "Rovers / Future Course Prep overflow",
+"night": "ECE 302 Notes Ch4",
+"units": 2,
+"fixed": "",
+"admin": ""
+},
+"2026-12-14": {
+"am": "Intro to Comp Sys",
+"mid": "Intro to ML",
+"pm": "WelchLabs-AI-Book",
+"night": "ECE 302 Notes Ch5",
+"units": 1,
+"fixed": "12–1:15 STEM+ Teaching lunch (optional)",
+"admin": ""
+},
+"2026-12-15": {
+"am": "MIT Comp Arch",
+"mid": "Parallel Computing Stanford",
+"pm": "CoreDumpedBook",
+"night": "Off",
+"units": 0,
+"fixed": "Dean's Date. 1–3 PM ECE 302 Final Demos (UG Lab) – CONFIRM still on; 6:30 Dinner w/ Brian; 8 PM ECE 206 Precept on calendar – CONFIRM",
+"admin": ""
+},
+"2026-12-16": {
+"am": "Intro to Comp Sys",
+"mid": "Intro to ML",
+"pm": "WelchLabs-AI-Book",
+"night": "ECE 203 Notes Ch1",
+"units": 1,
+"fixed": "",
+"admin": "TA reminder #1: grading plan + who grades which final/project (115, 206, 302)"
+},
+"2026-12-17": {
+"am": "MIT Comp Arch",
+"mid": "Parallel Computing Stanford",
+"pm": "CoreDumpedBook",
+"night": "ECE 203 Notes Ch2",
+"units": 1,
+"fixed": "TAs: ECE 115 HW9 / Lab9 / HW10 grades due; 3 PM Keller tea (optional)",
+"admin": ""
+},
+"2026-12-18": {
+"am": "ECE 206 FINAL 8:30–11:30",
+"mid": "(final until 11:30) · Faculty mtg 12:15",
+"pm": "Future Course Prep overflow (slipped unit)",
+"night": "ECE 203 Notes Ch3",
+"units": 1,
+"fixed": "8:30–11:30 ECE 206 FINAL (ODS: McCosh Hall 48); 12:15 Faculty mtg; 1:30 UG Admin",
+"admin": ""
+},
+"2026-12-19": {
+"am": "MIT Comp Arch",
+"mid": "Parallel Computing Stanford",
+"pm": "YouTube list (Sat)",
+"night": "ECE 203 Notes Ch4",
+"units": 1,
+"fixed": "8–9 AM Coaching call",
+"admin": ""
+},
+"2026-12-20": {
+"am": "AI Search",
+"mid": "Prep for ECE 115 final",
+"pm": "ECE 115 FINAL 12:30–3:30",
+"night": "Off",
+"units": 0,
+"fixed": "12:30–3:30 ECE 115 FINAL (ODS: Computer Science 105, +50% time); 3:30 ECE 302 final report due; last Yeh dinner",
+"admin": ""
+},
+"2026-12-21": {
+"am": "PROCTOR ECE 115 exam 8:30 (J401)",
+"mid": "Proctoring until ~1 PM",
+"pm": "WelchLabs-AI-Book",
+"night": "ECE 203 Notes Ch5",
+"units": 1,
+"fixed": "8:30 AM ECE 115 rescheduled exam – YOU PROCTOR (J401, Aveline, +50% time → ~1 PM)",
+"admin": "TA reminder #2: finals are in – please finish grading by Dec 30"
+},
+"2026-12-22": {
+"am": "Long Island – dentist",
+"mid": "Long Island – dentist",
+"pm": "Long Island – dentist",
+"night": "Off",
+"units": 0,
+"fixed": "Long Island – dentist (travel day, light)",
+"admin": ""
+},
+"2026-12-23": {
+"am": "Intro to Comp Sys",
+"mid": "Future Course Prep: ECE 203 Notes Ch6",
+"pm": "WelchLabs-AI-Book",
+"night": "ECE 203 Notes Ch7",
+"units": 2,
+"fixed": "4 PM Keller tea (optional)",
+"admin": ""
+},
+"2026-12-24": {
+"am": "Off (holiday)",
+"mid": "Off (holiday)",
+"pm": "Off (holiday)",
+"night": "Off",
+"units": 0,
+"fixed": "Christmas Eve – off",
+"admin": ""
+},
+"2026-12-25": {
+"am": "Off (holiday)",
+"mid": "Off (holiday)",
+"pm": "Off (holiday)",
+"night": "Off",
+"units": 0,
+"fixed": "Christmas – off",
+"admin": ""
+},
+"2026-12-26": {
+"am": "MIT Comp Arch",
+"mid": "Future Course Prep: ECE 203 Notes Ch8",
+"pm": "YouTube list (Sat)",
+"night": "ECE 203 Notes Ch9",
+"units": 2,
+"fixed": "8–9 AM Coaching call",
+"admin": ""
+},
+"2026-12-27": {
+"am": "AI Search",
+"mid": "Future Course Prep: ECE 203 Notes Ch10",
+"pm": "Rovers / Future Course Prep overflow",
+"night": "ECE 203 Notes Ch11",
+"units": 2,
+"fixed": "",
+"admin": ""
+},
+"2026-12-28": {
+"am": "Intro to Comp Sys",
+"mid": "Future Course Prep: ECE 203 Notes Ch12",
+"pm": "WelchLabs-AI-Book",
+"night": "ECE 203 HW1 explainer+revise",
+"units": 2,
+"fixed": "",
+"admin": ""
+},
+"2026-12-29": {
+"am": "MIT Comp Arch",
+"mid": "Future Course Prep: ECE 203 HW2 explainer+revise",
+"pm": "CoreDumpedBook",
+"night": "ECE 203 HW3 explainer+revise",
+"units": 2,
+"fixed": "",
+"admin": ""
+},
+"2026-12-30": {
+"am": "Intro to Comp Sys",
+"mid": "Future Course Prep: ECE 203 HW4 explainer+revise",
+"pm": "WelchLabs-AI-Book",
+"night": "ECE 203 HW5 explainer+revise",
+"units": 2,
+"fixed": "",
+"admin": "TA reminder #3: grading check-in"
+},
+"2026-12-31": {
+"am": "Off (holiday)",
+"mid": "Off (holiday)",
+"pm": "Off (holiday)",
+"night": "Off",
+"units": 0,
+"fixed": "New Year's Eve – off",
+"admin": ""
+},
+"2027-01-01": {
+"am": "Off (holiday)",
+"mid": "Off (holiday)",
+"pm": "Off (holiday)",
+"night": "Off",
+"units": 0,
+"fixed": "New Year's Day – off",
+"admin": ""
+},
+"2027-01-02": {
+"am": "MIT Comp Arch",
+"mid": "Future Course Prep: ECE 203 HW6 explainer+revise",
+"pm": "YouTube list (Sat)",
+"night": "ECE 203 HW7 explainer+revise",
+"units": 2,
+"fixed": "8–9 AM Coaching call",
+"admin": ""
+},
+"2027-01-03": {
+"am": "AI Search",
+"mid": "Future Course Prep: ECE 203 HW8 explainer+revise",
+"pm": "Rovers / Future Course Prep overflow",
+"night": "ECE 203 HW9 explainer+revise",
+"units": 2,
+"fixed": "",
+"admin": "TA reminder #4: final push – grades to me by Jan 4"
+},
+"2027-01-04": {
+"am": "Intro to Comp Sys",
+"mid": "Intro to ML",
+"pm": "WelchLabs-AI-Book",
+"night": "ECE 203 HW10 explainer+revise",
+"units": 1,
+"fixed": "Your Course-Review-Plan starts: CMU 15-213 + CMU 10-601 (Mon/Wed/Fri)",
+"admin": "Review TA grades"
+},
+"2027-01-05": {
+"am": "MIT Comp Arch",
+"mid": "Parallel Computing Stanford",
+"pm": "Grades review & submit",
+"night": "ECE 203 Lab1 explainer+revise",
+"units": 1,
+"fixed": "FINAL GRADES DUE (115, 206, 302). Course-Review-Plan starts: MIT 6.5900 + Stanford CS149 (Tue/Thu/Sat)",
+"admin": "Review & submit grades in 3:00–4:30 slot"
+},
+"2027-01-06": {
+"am": "Intro to Comp Sys",
+"mid": "Intro to ML",
+"pm": "WelchLabs-AI-Book",
+"night": "ECE 203 Lab2 explainer+revise",
+"units": 1,
+"fixed": "",
+"admin": ""
+},
+"2027-01-07": {
+"am": "MIT Comp Arch",
+"mid": "Parallel Computing Stanford",
+"pm": "CoreDumpedBook",
+"night": "ECE 203 Lab3 explainer+revise",
+"units": 1,
+"fixed": "",
+"admin": ""
+},
+"2027-01-08": {
+"am": "Intro to Comp Sys",
+"mid": "Intro to ML",
+"pm": "Future Course Prep (1.5h, finish in buffer): ECE 203 Lab4 explainer+revise",
+"night": "ECE 203 Lab5 explainer+revise",
+"units": 2,
+"fixed": "12:15 Faculty mtg; 1:30 UG Admin",
+"admin": ""
+},
+"2027-01-09": {
+"am": "MIT Comp Arch",
+"mid": "Parallel Computing Stanford",
+"pm": "Future Course Prep (1.5h, finish in buffer): ECE 203 Lab6 explainer+revise",
+"night": "ECE 203 Lab7 explainer+revise",
+"units": 2,
+"fixed": "8–9 AM Coaching call",
+"admin": ""
+},
+"2027-01-10": {
+"am": "AI Search",
+"mid": "Future Course Prep: ECE 203 Lab8 explainer+revise",
+"pm": "Rovers / Future Course Prep overflow",
+"night": "ECE 203 Lab9 explainer+revise",
+"units": 2,
+"fixed": "START EMBC 2027 paper (Lupus RCNN), due Jan 24 – works in the 3:00–4:30 slot Mon–Thu & Sat from Jan 11",
+"admin": ""
+},
+"2027-01-11": {
+"am": "Intro to Comp Sys",
+"mid": "Intro to ML",
+"pm": "EMBC paper",
+"night": "ECE 115 Notes Ch1",
+"units": 1,
+"fixed": "",
+"admin": ""
+},
+"2027-01-12": {
+"am": "MIT Comp Arch",
+"mid": "Parallel Computing Stanford",
+"pm": "EMBC paper",
+"night": "ECE 115 Notes Ch2",
+"units": 1,
+"fixed": "",
+"admin": ""
+},
+"2027-01-13": {
+"am": "Intro to Comp Sys",
+"mid": "Intro to ML",
+"pm": "EMBC paper",
+"night": "ECE 115 Notes Ch3",
+"units": 1,
+"fixed": "",
+"admin": ""
+},
+"2027-01-14": {
+"am": "MIT Comp Arch",
+"mid": "Parallel Computing Stanford",
+"pm": "EMBC paper",
+"night": "ECE 115 Notes Ch4",
+"units": 1,
+"fixed": "",
+"admin": ""
+},
+"2027-01-15": {
+"am": "Intro to Comp Sys",
+"mid": "Intro to ML",
+"pm": "Future Course Prep (1.5h, finish in buffer): ECE 115 Notes Ch5",
+"night": "ECE 115 Notes Ch6",
+"units": 2,
+"fixed": "12:15 Faculty mtg; 1:30 UG Admin",
+"admin": ""
+},
+"2027-01-16": {
+"am": "MIT Comp Arch",
+"mid": "Parallel Computing Stanford",
+"pm": "EMBC paper",
+"night": "ECE 115 Notes Ch7",
+"units": 1,
+"fixed": "8–9 AM Coaching call",
+"admin": ""
+},
+"2027-01-17": {
+"am": "AI Search",
+"mid": "Future Course Prep: ECE 115 Notes Ch8",
+"pm": "Rovers / Future Course Prep overflow",
+"night": "ECE 115 Notes Ch9",
+"units": 2,
+"fixed": "",
+"admin": ""
+},
+"2027-01-18": {
+"am": "Intro to Comp Sys",
+"mid": "Intro to ML",
+"pm": "EMBC paper + ICLR",
+"night": "ECE 115 Notes Ch10",
+"units": 1,
+"fixed": "MLK Day. START ICLR workshop paper (PPG KD-cost), due ~Feb 1",
+"admin": ""
+},
+"2027-01-19": {
+"am": "MIT Comp Arch",
+"mid": "Parallel Computing Stanford",
+"pm": "EMBC paper + ICLR",
+"night": "ECE 115 Notes Ch11",
+"units": 1,
+"fixed": "",
+"admin": ""
+},
+"2027-01-20": {
+"am": "Intro to Comp Sys",
+"mid": "Intro to ML",
+"pm": "EMBC paper + ICLR",
+"night": "ECE 115 Notes Ch12",
+"units": 1,
+"fixed": "Plan end – review & set spring pace for ECE 115 HW/Lab explainers",
+"admin": ""
+}
+};
+
+    function yt(h) { return a(`https://www.youtube.com/@${h}`, `YouTube @${h}`); }
+    function ig(h) { return a(`https://www.instagram.com/${h}/`, `Instagram @${h}`); }
+    const W_LINKS = {
+      "Intro to Comp Sys": "https://www.cs.cmu.edu/~213/schedule.html",
+      "MIT Comp Arch": "https://csg.csail.mit.edu/6.5900/lecnotes.html",
+      "Intro to ML": "https://www.cs.cmu.edu/~mgormley/courses/10601/schedule.html",
+      "Parallel Computing Stanford": "https://gfxcourses.stanford.edu/cs149/fall25/lecture/",
+      "CoreDumpedBook": "https://campus.letsgetrusty.com/app/programs/systems-programming-foundations/lessons/data-encoding",
+      "AI Search": "https://www.youtube.com/@theAIsearch"
+    };
+    const zyBook = a("https://learn.zybooks.com/zybook/ValaviCOD(ARM)Nov2026/chapter/1/section/2", "zyBooks · COD (ARM)");
+    function linkify(text) {
+      let out = escapeHTML(text);
+      Object.entries(W_LINKS).forEach(([name, url]) => {
+        if (out.includes(name)) out = out.split(name).join(a(url, name));
+      });
+      if (/MIT Comp Arch/.test(text)) out += `<br>📘 ${zyBook}`;
+      return out;
+    }
+    const W_YT_MID = {
+      Mon: [yt("PowerCertAnimatedVideos"), yt("KilowattNation")],
+      Tue: [yt("CodistCS")],
+      Wed: [yt("unfoldlessons")]
+    };
+    const W_YT_EVE = {
+      Mon: [yt("WelchLabs"), yt("jbhuang0604"), yt("EricExplainsYT"), ig("embodied.dev"), yt("CoreDumpped")],
+      Tue: [ig("thatdevrick"), ig("carl_bugeja"), ig("tronics_lk"), yt("EEVblog"), yt("reducible"), yt("theAIsearch")],
+      Wed: [ig("edison_science_corner"), yt("simulationspark-c3n"), ig("pdverse.vlsi")],
+      Thu: [yt("BitByBitExplained404"), yt("VisualAIOfficial"), yt("explodedworks")],
+      Fri: [yt("EEVblog")],
+      Sun: [yt("welchlabs"), a("https://www.instagram.com/silixon.io/", "Instagram @silixon.io"), yt("animagraffs"), ig("schematikio"), yt("brancheducation"), yt("SiliconUpClose"), yt("3blue1brown")]
+    };
+    const W_YT_SAT = [yt("repochad"), yt("EricExplainsYT"), yt("ToPProjectsCompilation"), yt("animatedphysicsofficial"), yt("Profmad"), yt("aichipinsider"), yt("IEEESolidStateCircuitsSociety")];
+    const listHTML = arr => arr.map(x => `• ${x}`).join("\n");
+    const W_DEFAULT_AM = { Mon: "Intro to Comp Sys", Tue: "MIT Comp Arch", Wed: "Intro to Comp Sys", Thu: "MIT Comp Arch", Fri: "Intro to Comp Sys", Sat: "MIT Comp Arch", Sun: "AI Search" };
+    const W_DEFAULT_MID = { Mon: "Intro to ML", Tue: "Parallel Computing Stanford", Wed: "Intro to ML", Thu: "Parallel Computing Stanford", Fri: "Intro to ML", Sat: "Parallel Computing Stanford", Sun: "Future Course Prep (1 unit)" };
+    const W_DEFAULT_PM = { Mon: "WelchLabs-AI-Book", Tue: "CoreDumpedBook", Wed: "WelchLabs-AI-Book", Thu: "CoreDumpedBook", Fri: "Future Course Prep overflow (slipped unit)", Sat: "YouTube list (Sat)", Sun: "Rovers / Future Course Prep overflow" };
+    function oldDetails(titlePart, day) {
+      const b = baseSchedule.find(x => x.title.includes(titlePart));
+      if (!b) return "";
+      return b.detailsByDay ? (b.detailsByDay[day] || b.detailsByDay.Sat || "") : (b.details || "");
+    }
+    function prepCat(t) { return /Future Course Prep|ECE \d{3}/.test(t) ? "Prep" : null; }
+    function slotBlock(time, text, fallbackCat, extra) {
+      const off = /^Off/.test(text);
+      const prep = /Future Course Prep/.test(text) && !/^Rovers/.test(text);
+      const cat = off ? "Rest" : prep ? "Prep" : /FINAL|PROCTOR|Proctoring|Grades|EMBC|ICLR|dentist/i.test(text) ? "Fixed" : fallbackCat;
+      const title = off ? "🌴 Off (holiday)" : (prep ? "🛠 " : cat === "Fixed" ? "📌 " : "") + text.replace(/^Future Course Prep: /, "Future Course Prep · ");
+      return { time, title, category: cat, details: (off ? "Rest. Nothing scheduled." : linkify(text)) + (extra ? "\n\n" + extra : "") };
+    }
+    function winterSchedule(day, date) {
+      const w = winterByDate[date] || {};
+      const am = w.am || W_DEFAULT_AM[day];
+      const mid = w.mid || W_DEFAULT_MID[day];
+      let pm = w.pm || W_DEFAULT_PM[day];
+      const night = w.night || "";
+      const fri = day === "Fri";
+      const pmExtra = /YouTube list/.test(pm) ? listHTML(W_YT_SAT) : "";
+      if (/YouTube list/.test(pm)) pm = "YouTube list";
+      const midSlot =
+        fri ? { time: "1:30–2:30", title: "📌 DUS Meeting", category: "Admin", details: "DUS meeting (1:30–2:30)." }
+        : day === "Thu" ? { time: "1:30–2:00", title: "🔬 Research Explainer Generation", category: "Research", details: "Generate one research explainer (EMBC / ICLR paper threads, edge-AI measurement notes)." }
+        : day === "Sat" ? { time: "1:30–2:00", title: "📊 Future Course Prep · log & plan next week", category: "Prep", details: "Update the Future Course Prep Tracker (Done date) · pick next week's units · flag slips." }
+        : day === "Sun" ? { time: "1:30–2:00", title: "☀️ Free", category: "Rest", details: "Free time." }
+        : { time: "1:30–2:00", title: "🎥 YouTube", category: "Learn", details: listHTML(W_YT_MID[day] || []) };
+      const yeh = date <= "2026-12-20";
+      const s = [
+        { time: "7:00–8:00", title: "🏋️ GYM (1h)", category: "Exercise", water: 16, details: `⏰ Wake 6:45 · 💧 16 oz water.\n\n${oldDetails("Exercise", day === "Sun" ? "Sat" : day)}` },
+        slotBlock("8:00–10:00", am, "Learn"),
+        { time: "10:00–10:30", title: "🥤 Break · Water", category: "Break", water: 16, details: "💧 16 oz water · stretch · look outside." },
+        slotBlock("10:30–12:30", mid, "Learn"),
+        { time: "12:30–1:00", title: fri ? "📌 Faculty Meeting" : "📧 Email", category: "Admin", details: fri ? "Faculty meeting." : "Triage, reply, archive. Keep it tight." },
+        { time: "1:00–1:30", title: fri ? "📧 Email" : "🚿 Shower + Skincare", category: fri ? "Admin" : "Self-Care", details: fri ? "Triage, reply, archive." : oldDetails("Shower", day === "Sun" ? "Sat" : day) },
+        midSlot,
+        { time: fri ? "2:30–3:00" : "2:00–3:00", title: "🧯 BUFFER", category: "Buffer", details: "Unplanned work lands here. If nothing came up, finish a slipped unit or rest." },
+        slotBlock("3:00–4:30", pm, /Book/.test(pm) ? "Read" : "Learn", pmExtra),
+        { time: "4:30–5:00", title: yeh ? "🧯 BUFFER · head to Yeh" : "🧯 BUFFER", category: "Buffer", details: yeh ? "Until Dec 20: travel to Yeh for dinner." : "Buffer." },
+        { time: "5:00–6:00", title: yeh ? "🍽 Dinner (Yeh)" : "🍽 Dinner (home)", category: "Meal", details: "🥗 Protein + vegetable + carb · 📵 no screens." },
+        fri
+          ? { time: "6:00–7:00", title: "🎥 YouTube", category: "Learn", details: listHTML(W_YT_EVE.Fri) }
+          : { time: "6:00–7:30", title: day === "Sat" ? "☀️ Free" : "🎥 YouTube / Instagram", category: day === "Sat" ? "Rest" : "Learn", details: day === "Sat" ? "Free time." : listHTML(W_YT_EVE[day] || []) }
+      ];
+      if (fri) s.push({ time: "7:00–7:30", title: "🧯 BUFFER", category: "Buffer", details: "Buffer." });
+      s.push(/^Off/.test(night) || !night
+        ? { time: "7:30–9:30", title: "🌴 Evening off", category: "Rest", details: "No Future Course Prep unit tonight." }
+        : { time: "7:30–9:30", title: `🛠 FUTURE COURSE PREP · ${night}`, category: "Prep", details: `1 unit · 2h\n📌 ${escapeHTML(night)}\n\n• Draft → check against slides/solutions → revise.\n• Log it in the Future Course Prep Tracker.` });
+      s.push({ time: "9:30–10:00", title: "🧯 BUFFER + log progress", category: "Buffer", details: "Close loose ends · tick the tracker · set tomorrow's unit." });
+      s.push({ time: "10:00–11:00", title: "🌙 Wind-down", category: "WindDown", details: oldDetails("Skincare + Social", day) || "📵 Light wind-down." });
+      s.push({ time: "11:00", title: "🌙 Lights out & Night Reflection", category: "WindDown", reflection: true, details: "😴 Lights out 11:00 PM.\n💛 You did enough today." });
+      return s;
+    }
+
+    function scheduleForDay(day, date = datePicker.value) {
+      if (isWinter(date)) return winterSchedule(day, date);
+      return day === "Sun" ? sundaySchedule : baseSchedule;
+    }
+    function currentSchedule() { return scheduleForDay(daySelect.value, datePicker.value); }
 
     function detailFor(block, day, date) {
       if (block.coursePrep) { return coursePrepDetails(date); }
@@ -1466,8 +1956,20 @@ Tretinoin (pea; avoid eyes, nose creases, lips) → Restore ceramide moisturizer
       scheduleEl.innerHTML = "";
       touchDate(datePicker.value);
 
+      if (isWinter(date)) {
+        const w = winterByDate[date] || {};
+        const banner = document.createElement("div");
+        banner.className = "journal-prompt";
+        banner.style.gridColumn = "1 / -1";
+        const bits = [];
+        if (w.units) bits.push(`🛠 Future Course Prep units today: <strong>${w.units}</strong>`);
+        if (w.fixed) bits.push(`📌 ${escapeHTML(w.fixed)}`);
+        if (w.admin) bits.push(`⚑ ${escapeHTML(w.admin)}`);
+        banner.innerHTML = `❄️ Winter Plan · ${friendlyDate(date)}<br><span style="font-weight:600; font-size:0.85rem;">GYM 7–8 · 2h buffer (2–3, 4:30–5, 9:30–10) · Future Course Prep 7:30–9:30</span>` + (bits.length ? `<br>${bits.join("<br>")}` : "");
+        scheduleEl.appendChild(banner);
+      }
       // Sunday: show the Main Theme banner for the selected date
-      if (day === "Sun") {
+      if (day === "Sun" && !isWinter(date)) {
         const macro = sundayMacroData[date];
         const themeBanner = document.createElement("div");
         themeBanner.className = "journal-prompt";
