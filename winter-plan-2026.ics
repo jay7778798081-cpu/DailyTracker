@@ -2817,4 +2817,49 @@ DTSTART;TZID=America/New_York:20270120T213000
 DTEND;TZID=America/New_York:20270120T220000
 SUMMARY:Buffer + log progress
 END:VEVENT
+BEGIN:VEVENT
+UID:explodedworks-20261217@winterplan
+DTSTAMP:20261216T203500Z
+DTSTART;TZID=America/New_York:20261217T180000
+DTEND;TZID=America/New_York:20261217T183000
+SUMMARY:📺 Exploded Works: How Computers Actually Work
+DESCRIPTION:Thu 6:00–7:30 video block (first 30 min). https://www.youtube.com/watch?v=6WHizJ8CSPY
+URL:https://www.youtube.com/watch?v=6WHizJ8CSPY
+END:VEVENT
+BEGIN:VEVENT
+UID:explodedworks-20261224@winterplan
+DTSTAMP:20261216T203500Z
+DTSTART;TZID=America/New_York:20261224T180000
+DTEND;TZID=America/New_York:20261224T183000
+SUMMARY:📺 Exploded Works: How Electricity Actually Works
+DESCRIPTION:Thu 6:00–7:30 video block (first 30 min). https://www.youtube.com/watch?v=dV5WhAYSmkQ
+URL:https://www.youtube.com/watch?v=dV5WhAYSmkQ
+END:VEVENT
+BEGIN:VEVENT
+UID:explodedworks-20261231@winterplan
+DTSTAMP:20261216T203500Z
+DTSTART;TZID=America/New_York:20261231T180000
+DTEND;TZID=America/New_York:20261231T183000
+SUMMARY:📺 Exploded Works: How WiFi Actually Works
+DESCRIPTION:Thu 6:00–7:30 video block (first 30 min). https://www.youtube.com/watch?v=Lv8aTcYV_MI
+URL:https://www.youtube.com/watch?v=Lv8aTcYV_MI
+END:VEVENT
+BEGIN:VEVENT
+UID:explodedworks-20270107@winterplan
+DTSTAMP:20261216T203500Z
+DTSTART;TZID=America/New_York:20270107T180000
+DTEND;TZID=America/New_York:20270107T183000
+SUMMARY:📺 Exploded Works: How Phone Signal Actually Works
+DESCRIPTION:Thu 6:00–7:30 video block (first 30 min). https://www.youtube.com/watch?v=tt9U3MjpTm0
+URL:https://www.youtube.com/watch?v=tt9U3MjpTm0
+END:VEVENT
+BEGIN:VEVENT
+UID:explodedworks-20270114@winterplan
+DTSTAMP:20261216T203500Z
+DTSTART;TZID=America/New_York:20270114T180000
+DTEND;TZID=America/New_York:20270114T183000
+SUMMARY:📺 Exploded Works: How AI Actually Works
+DESCRIPTION:Thu 6:00–7:30 video block (first 30 min). https://www.youtube.com/watch?v=OkzLRwFWHAQ
+URL:https://www.youtube.com/watch?v=OkzLRwFWHAQ
+END:VEVENT
 END:VCALENDAR

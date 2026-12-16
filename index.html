@@ -1782,6 +1782,17 @@ Tretinoin (pea; avoid eyes, nose creases, lips) → Restore ceramide moisturizer
       Fri: [yt("EEVblog")],
       Sun: [yt("welchlabs"), a("https://www.instagram.com/silixon.io/", "Instagram @silixon.io"), yt("animagraffs"), ig("schematikio"), yt("brancheducation"), yt("SiliconUpClose"), yt("3blue1brown")]
     };
+    const W_EW_QUEUE = {
+      "2026-12-17": ["How Computers Actually Work", "6WHizJ8CSPY"],
+      "2026-12-24": ["How Electricity Actually Works", "dV5WhAYSmkQ"],
+      "2026-12-31": ["How WiFi Actually Works", "Lv8aTcYV_MI"],
+      "2027-01-07": ["How Phone Signal Actually Works", "tt9U3MjpTm0"],
+      "2027-01-14": ["How AI Actually Works", "OkzLRwFWHAQ"]
+    };
+    function ewPick(date) {
+      const v = W_EW_QUEUE[date];
+      return v ? `\n\n📺 Exploded Works tonight (first ~30 min): ${a(`https://www.youtube.com/watch?v=${v[1]}`, v[0])}` : "";
+    }
     const W_YT_SAT = [yt("repochad"), yt("EricExplainsYT"), yt("ToPProjectsCompilation"), yt("animatedphysicsofficial"), yt("Profmad"), yt("aichipinsider"), yt("IEEESolidStateCircuitsSociety")];
     const listHTML = arr => arr.map(x => `• ${x}`).join("\n");
     const W_DEFAULT_AM = { Mon: "Intro to Comp Sys", Tue: "MIT Comp Arch", Wed: "Intro to Comp Sys", Thu: "MIT Comp Arch", Fri: "Intro to Comp Sys", Sat: "MIT Comp Arch", Sun: "AI Search" };
@@ -1830,7 +1841,7 @@ Tretinoin (pea; avoid eyes, nose creases, lips) → Restore ceramide moisturizer
         { time: "5:00–6:00", title: yeh ? "🍽 Dinner (Yeh)" : "🍽 Dinner (home)", category: "Meal", details: "🥗 Protein + vegetable + carb · 📵 no screens." },
         fri
           ? { time: "6:00–7:00", title: "🎥 YouTube", category: "Learn", details: listHTML(W_YT_EVE.Fri) }
-          : { time: "6:00–7:30", title: day === "Sat" ? "☀️ Free" : "🎥 YouTube / Instagram", category: day === "Sat" ? "Rest" : "Learn", details: day === "Sat" ? "Free time." : listHTML(W_YT_EVE[day] || []) }
+          : { time: "6:00–7:30", title: day === "Sat" ? "☀️ Free" : "🎥 YouTube / Instagram", category: day === "Sat" ? "Rest" : "Learn", details: day === "Sat" ? "Free time." : listHTML(W_YT_EVE[day] || []) + ewPick(date) }
       ];
       if (fri) s.push({ time: "7:00–7:30", title: "🧯 BUFFER", category: "Buffer", details: "Buffer." });
       s.push(/^Off/.test(night) || !night
